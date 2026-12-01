@@ -1,6 +1,6 @@
 import {clues} from './hints.mjs?v=seven-levels-1';
 import {initialState,reflected,select,remaining,TOTAL,stageIndex,stageProgress,STAGE_COUNTS,advance,WRONG_ALLOWANCE,retryRoom} from './game-state.mjs?v=late-difficulty-experiment-1';
-import {drawRoom,roomObjects} from './room.js?v=compost-on-floor-1';
+import {drawRoom,roomObjects} from './room.js?v=artwork-depth-20261201';
 const $=id=>document.getElementById(id);
 const localPreview=['127.0.0.1','localhost','[::1]'].includes(location.hostname);
 const reviewMode=localPreview&&new URLSearchParams(location.search).get('review')==='1';

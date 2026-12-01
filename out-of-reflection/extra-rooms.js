@@ -1,4 +1,4 @@
-import {themeProps,themedNames} from './themed-props.js?v=room-compositions-2';
+import {themeProps,themedNames} from './themed-props.js?v=artwork-depth-20261201';
 // Later rooms share a consistent drawing language and independent puzzle states.
 export const extraKeys=['extraClock','extraPicture','extraBooks','extraPlant','extraCup','extraLamp','extraRug','extraWindow','extraNote','extraCushion','extraBox','extraMobile','extraHandles'];
 const spots=[[390,78,78,78],[565,100,110,120],[97,236,110,64],[707,287,96,110],[484,323,65,60],[268,295,90,115],[400,465,570,100],[150,115,182,182],[388,318,65,52],[137,378,98,70],[644,400,110,75],[697,90,90,105],[394,372,100,40]];
@@ -21,20 +21,25 @@ function roomSpots(scene){
   layout[3]=[688,287,96,110];
   layout[4]=[484,310,100,80];
   layout[10]=[644,425,132,90]; // Enlarged sack rests on the floor beneath the right bench.
-  layout[9]=[137*gardenSeatScale,445+(378-445)*gardenSeatScale,98*gardenSeatScale,70*gardenSeatScale];
+  layout[9]=[300,160,90,96]; // Gloves hang from a dedicated shelf, clear of the bench.
  }
  if(scene==='study'){
+  layout[2][0]=125; // Centre the books and shelf over the 48–202 cabinet.
   layout[4]=[484,310,65,82];
   layout[5]=[277,295,90,115];
   layout[6]=[375,485,330,42];
-  layout[9]=[399,250,98,72];
+  layout[9]=[399,245,98,88];
+  layout[10]=[644,426,110,75]; // Basket base rests on the floor beside the table feet.
  }
  if(scene==='attic'){
   layout[0]=[150,165,78,78];
   layout[1]=[540,205,110,120];
-  layout[5]=[288,295,90,115];
+  layout[4]=[484,313,80,72]; // Lens rims meet the top of the trunk, not its front face.
+  layout[5]=[360,288,90,115]; // Candle base sits fully inside the trunk lid.
+  layout[8]=[240,205,65,52]; // Postcard is pinned on the wall; shared offset places it at x270.
   layout[7]=[400,110,130,150];
   layout[9]=[137+atticChairOffset,378,98,70];
+  layout[10]=[676,425,100,64]; // Football rests between the side-table legs on the floor.
   layout[11]=[137+atticChairOffset,327,80,32];
  }
  if(scene==='study')for(const i of [4,5,8,9,12])layout[i][0]-=35;
@@ -65,7 +70,26 @@ export function extraRoom(s){
  ];
  if(attic)features[7]=`<path d="M-55 58V-12Q-55 -65 0 -70Q55 -65 55 -12V58Z" fill="#8ed9e3" stroke="#956e54" stroke-width="6"/><path d="M-47 50V-12Q-47 -56 0 -61Q47 -56 47 -12V50Z" fill="none" stroke-width="1.5"/>${s.extraWindow?'<path d="M20 -40A16 16 0 1 0 34 -14A19 19 0 0 1 20 -40" fill="#fff1cf" stroke-width="2"/>':'<circle cx="23" cy="-25" r="14" fill="#f7d772" stroke-width="2"/>'}<path d="M0 -63V55M-51 10H51" fill="none" stroke-width="4"/><path d="M-20 -36l-15 13M17 35l22 -13" fill="none" stroke-width="1.3"/><path d="M-62 61Q0 67 62 61V69H-62Z" fill="#bc9972" stroke-width="3"/>`;
  if(attic){
-  features[3]=`<path d="M-31 22Q0 17 31 22V47Q0 52 -31 47Z" fill="#bc9972"/><ellipse cy="21" rx="27" ry="7" fill="#365650"/><ellipse cy="21" rx="19" ry="4" fill="none" stroke="#fff9e9" stroke-width="1.4"/><path d="M-4 16Q0 -3 -17 -15L-39 -31Q-39 -43 -16 -46L10 -11Q3 2 5 16Z" fill="#e7bd78"/><ellipse cx="-28" cy="-38" rx="17" ry="8" transform="rotate(-28 -28 -38)" fill="#f3d78f"/><path d="M-27 -35Q-12 -19 -5 -8M-23 27V43M23 27V43M-26 44H26" fill="none" stroke-width="1.4"/>${s.extraPlant?'<path d="M31 34H42V25" fill="none" stroke-width="3"/><circle cx="42" cy="23" r="3" fill="#956e54"/>':''}`;
+  features[3]=`<ellipse cy="49" rx="36" ry="4" fill="#365650" opacity=".17" stroke="none"/>
+  <path d="M-31 22Q0 17 31 22V47Q0 52 -31 47Z" fill="#bc9972"/>
+  <path d="M22 23L31 22V47L22 49Z" fill="#956e54" stroke-width="1.3"/>
+  <path d="M-30 41Q0 46 30 41V47Q0 52 -30 47Z" fill="#365650" opacity=".12" stroke="none"/>
+  <path d="M-26 27Q-4 23 19 27M-26 29V39" fill="none" stroke="#fff9e9" stroke-width="1.2"/>
+  <ellipse cy="21" rx="29" ry="8" fill="#dfbf94" stroke-width="1.5"/>
+  <ellipse cy="21" rx="25" ry="6" fill="#365650" stroke-width="1.3"/>
+  <ellipse cy="21" rx="19" ry="4" fill="none" stroke="#fff9e9" stroke-width="1"/>
+  <ellipse cy="21" rx="12" ry="2.5" fill="none" stroke="#9ebdc0" stroke-width=".8"/>
+  <ellipse cy="21" rx="5" ry="1.8" fill="#e7bd78" stroke-width=".6"/>
+  <path d="M0 16V20" fill="none" stroke-width="1.5"/>
+  <path d="M-4 16Q0 -3 -17 -15L-39 -31Q-39 -43 -16 -46L10 -11Q3 2 5 16Z" fill="#e7bd78"/>
+  <path d="M-15 -39L10 -11Q3 2 5 16H1Q4 -2 4 -10Z" fill="#365650" opacity=".15" stroke="none"/>
+  <path d="M-30 -29Q-14 -14 -6 -5Q-2 4 -2 13" fill="none" stroke="#fff9e9" stroke-width="1.5"/>
+  <g transform="rotate(-28 -28 -38)"><ellipse cx="-28" cy="-38" rx="17" ry="8" fill="#f3d78f" stroke-width="2"/>
+  <ellipse cx="-28" cy="-38" rx="12.5" ry="5" fill="#956e54" stroke-width="1"/>
+  <ellipse cx="-25" cy="-38" rx="8" ry="3" fill="#365650" opacity=".45" stroke="none"/>
+  <path d="M-42 -40Q-29 -48 -15 -40" fill="none" stroke="#fff9e9" stroke-width="1.2"/></g>
+  <path d="M-23 29V39M-26 44H26" fill="none" stroke-width="1.4"/>
+  ${s.extraPlant?'<path d="M31 34H42V25" fill="none" stroke-width="3"/><circle cx="42" cy="23" r="3" fill="#956e54"/>':''}`;
   features[11]=`<g fill="#71a890" stroke-width="1.5">${(s.extraMobile?[-22,0,22]:[-22,22]).map(x=>`<circle cx="${x}" r="4"/><path d="M${x-2} 0h4M${x} -2v4"/>`).join('')}</g>`;
  }
  if(greenhouse){
@@ -100,6 +124,7 @@ export function extraRoom(s){
  if(attic){details[3]='';details[11]='';}
  if(greenhouse)for(const i of [2,4,5,8,11,12])details[i]='';
  themeProps(features,s);
+ if(s.scene==='study')details[2]='';
  for(let i=0;i<details.length;i++)if(!(s.scene==='study'&&i===2)&&!(greenhouse&&i===3))details[i]='';
  return `<svg class="room-art" viewBox="0 0 800 520" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Illustrated ${title}">
  <rect width="800" height="520" fill="${greenhouse?'#e4efdc':attic?'#efe0ce':'#e8e1f0'}"/>
@@ -116,7 +141,20 @@ export function extraRoom(s){
  <g opacity=".12" fill="#365650" stroke="none"><ellipse cx="150" cy="453" rx="110" ry="13"/><ellipse cx="410" cy="452" rx="140" ry="11"/><ellipse cx="676" cy="452" rx="105" ry="10"/></g>
  <g transform="translate(${floor.x} ${floor.y}) scale(${s.scene==='study'?.66:floor.scale} ${floor.scale})">${features[6]}</g>
  ${greenhouse?'<path d="M0 31L400 4L800 31M22 31V403M778 31V403M400 4V205M0 205H800M260 16V205M535 16V205" fill="none" stroke="#7fa6aa" stroke-width="7"/><g fill="none" stroke="#fff9e9" stroke-width="2"><path d="M287 32l-17 61M298 32l-11 42M566 36l-18 60M578 39l-11 40"/></g>':attic?'<path d="M0 175L400 0L800 175M40 166L400 22L760 166" fill="none" stroke="#956e54" stroke-width="13"/><path d="M485 39L510 145M318 38L285 145" stroke="#956e54" stroke-width="8"/><g fill="none" stroke="#956e54" stroke-width="1.5"><path d="M38 145L358 18M440 18L762 147M49 153L328 42M469 41L750 155"/></g>':'<path d="M0 275Q400 268 800 275M0 281H800" fill="none" stroke="#bc9972" stroke-width="4"/><g fill="none" stroke="#bc9972" stroke-width="1.5"><path d="M22 285V404M237 283V405M571 282V405M782 283V404"/></g>'}
- ${greenhouse?`<g transform="translate(0 445) scale(${gardenSeatScale}) translate(0 -445)"><path d="M46 343L38 294Q143 281 244 295L234 343Z" fill="#bc9972"/><path d="M44 309Q143 299 240 309M46 324Q143 316 237 325" fill="none" stroke="#365650" stroke-width="3"/><path d="M40 389Q143 376 245 388V405Q143 417 40 405Z" fill="#c5a07a"/><path d="M48 396Q142 386 237 396M64 341L59 389M221 343L228 387" fill="none"/><path d="M58 407L46 451H59L76 409M217 408L234 451H246L233 405" fill="#956e54"/><path d="M30 362Q13 350 20 378L37 389M251 362Q270 350 263 378L246 389" fill="none" stroke-width="5"/><g fill="none" stroke-width="1.4"><path d="M59 302l42 -3M183 301l41 3M62 399l23 -3M201 397l24 2"/></g></g>`:attic?`<g transform="translate(${atticChairOffset} 0)"><path d="M57 384L48 304Q48 285 68 285H207Q228 285 227 304L218 385" fill="none" stroke="#956e54" stroke-width="9"/><path d="M61 294Q140 282 216 294V310Q139 304 61 310Z" fill="#bc9972"/><path d="M62 316H215V338H62Z" fill="#dfbf94"/><path d="M79 340V377M106 340V377M173 340V377M201 340V377" fill="none" stroke="#bc9972" stroke-width="7"/><path d="M49 386Q140 376 234 386V403Q139 414 49 403Z" fill="#bc9972"/><path d="M40 355Q52 342 78 349M211 349Q239 342 249 356" fill="none" stroke="#956e54" stroke-width="7"/><path d="M49 357V389M236 357V389M73 407L61 454M210 406L226 453" fill="none" stroke="#956e54" stroke-width="7"/><path d="M24 447Q143 484 258 443M35 456Q144 484 247 454" fill="none" stroke="#956e54" stroke-width="6"/><g fill="none" stroke-width="1.3"><path d="M70 299Q139 292 202 299M70 322H200M59 394Q140 387 225 394M78 351V371M202 351V371"/></g></g>`:`
+ ${greenhouse?`<g transform="translate(0 445) scale(${gardenSeatScale}) translate(0 -445)"><path d="M46 343L38 294Q143 281 244 295L234 343Z" fill="#bc9972"/><path d="M44 309Q143 299 240 309M46 324Q143 316 237 325" fill="none" stroke="#365650" stroke-width="3"/><path d="M40 389Q143 376 245 388V405Q143 417 40 405Z" fill="#c5a07a"/><path d="M48 396Q142 386 237 396M64 341L59 389M221 343L228 387" fill="none"/><path d="M58 407L46 451H59L76 409M217 408L234 451H246L233 405" fill="#956e54"/><path d="M30 362Q13 350 20 378L37 389M251 362Q270 350 263 378L246 389" fill="none" stroke-width="5"/><g fill="none" stroke-width="1.4"><path d="M59 302l42 -3M183 301l41 3M62 399l23 -3M201 397l24 2"/></g></g>`:attic?`<g transform="translate(${atticChairOffset} 0)"><path d="M57 384L48 304Q48 285 68 285H207Q228 285 227 304L218 385" fill="none" stroke="#956e54" stroke-width="9"/><path d="M61 294Q140 282 216 294V310Q139 304 61 310Z" fill="#bc9972"/><path d="M62 316H215V338H62Z" fill="#dfbf94"/>
+<path d="M215 316L223 310V332L215 338Z" fill="#956e54" stroke-width="1.5"/>
+<path d="M62 316L69 310H223L215 316Z" fill="#bc9972" stroke-width="1.5"/>
+<path d="M67 320H208M67 321V333" fill="none" stroke="#fff9e9" stroke-width="1.5"/>
+<path d="M69 335H212" fill="none" stroke="#956e54" stroke-width="2"/><path d="M79 340V377M106 340V377M173 340V377M201 340V377" fill="none" stroke="#bc9972" stroke-width="7"/><path d="M61 378Q140 366 220 378L234 386Q140 400 49 386Z" fill="#dfbf94"/>
+<path d="M49 386Q140 397 234 386V403Q139 414 49 403Z" fill="#bc9972"/>
+<path d="M220 378L234 386V403L220 397Z" fill="#956e54" stroke-width="1.5"/>
+<path d="M61 383Q140 374 220 383M60 398Q141 408 221 398" fill="none" stroke-width="1.2"/><path d="M36 352Q53 338 80 345L79 352Q54 347 39 360Z" fill="#bc9972" stroke-width="2"/>
+<path d="M208 345Q237 338 253 353L249 361Q234 348 210 352Z" fill="#bc9972" stroke-width="2"/>
+<path d="M40 350Q56 342 75 346M214 346Q237 343 248 353" fill="none" stroke="#dfbf94" stroke-width="1.5"/>
+<path d="M40 357Q55 348 77 352M212 352Q234 348 249 359" fill="none" stroke="#956e54" stroke-width="2"/><path d="M49 357V389M236 357V389M73 407L61 454M210 406L226 453" fill="none" stroke="#956e54" stroke-width="7"/><path d="M24 447Q143 484 258 443L256 451Q143 492 25 455Z" fill="#956e54" stroke-width="2"/>
+<path d="M35 456Q144 484 247 454L245 461Q143 491 36 463Z" fill="#bc9972" stroke-width="2"/>
+<path d="M35 450Q143 482 247 449M44 459Q145 481 237 458" fill="none" stroke="#dfbf94" stroke-width="1.5"/>
+<path d="M217 297L222 309L213 381M53 308L61 378M80 342L83 372M175 342L178 372" fill="none" stroke="#dfbf94" stroke-width="2"/><g fill="none" stroke-width="1.3"><path d="M70 299Q139 292 202 299M70 322H200M59 394Q140 387 225 394M78 351V371M202 351V371"/></g></g>`:`
  <rect x="48" y="282" width="154" height="151" rx="10" fill="#a5aabd"/>
  <path d="M59 293H191V332H59ZM59 340H191V380H59ZM59 387H191V421H59Z" fill="#c4c6d4" stroke-width="2"/>
  <path d="M111 305H139M111 352H139M111 399H139" fill="none" stroke-width="4"/>
@@ -128,16 +166,33 @@ export function extraRoom(s){
  <path d="M336 322V300H350M474 322V300H460M405 337V426M405 424L371 438M405 424L439 438" fill="none" stroke-width="5"/>
  <circle cx="370" cy="440" r="5" fill="#617f82"/><circle cx="440" cy="440" r="5" fill="#617f82"/></g>
  `}
- ${greenhouse?`<g transform="translate(-15 0)"><path d="M247 341Q399 333 556 341V359H247Z" fill="#bc9972"/><path d="M268 359V452H283V359M523 359V452H538V359" fill="#956e54"/><path d="M273 418H533V433H273Z" fill="#bc9972"/><path d="M279 423H528M262 348H543M310 341V354M369 339V354M428 339V354M489 340V354" fill="none" stroke-width="1.5"/><path d="M307 393H335L331 416H312ZM352 394H380L376 416H357ZM399 394H427L423 416H404Z" fill="#df9b80"/><path d="M302 392H340M348 393H384M395 393H431" fill="none" stroke-width="3"/></g>`:attic?`<g transform="translate(30 0)"><path d="M249 345Q399 322 552 345V438Q400 454 249 438Z" fill="#bc9972"/><path d="M249 345Q399 330 552 345V362Q399 375 249 362Z" fill="#dfbf94"/><path d="M275 340V441M521 340V441" stroke="#956e54" stroke-width="10"/><path d="M259 352Q398 338 541 352M260 429Q400 444 541 429" fill="none" stroke-width="1.5"/><path d="M329 403Q394 394 459 403V421H329Z" fill="#956e54"/><path d="M337 408H451" fill="none" stroke="#e7bd78" stroke-width="2"/></g>`:` <g transform="translate(-35 0)"><!-- A broad curved writing desk or potting table anchors the tabletop props. -->
+ ${greenhouse?`<g transform="translate(-15 0)"><path d="M247 341Q399 333 556 341V359H247Z" fill="#bc9972"/><path d="M268 359V452H283V359M523 359V452H538V359" fill="#956e54"/><path d="M273 418H533V433H273Z" fill="#bc9972"/><path d="M279 423H528M262 348H543M310 341V354M369 339V354M428 339V354M489 340V354" fill="none" stroke-width="1.5"/><path d="M307 393H335L331 416H312ZM352 394H380L376 416H357ZM399 394H427L423 416H404Z" fill="#df9b80"/><path d="M302 392H340M348 393H384M395 393H431" fill="none" stroke-width="3"/></g>`:attic?`<g transform="translate(30 0)">
+ <ellipse cx="405" cy="451" rx="161" ry="7" fill="#365650" opacity=".15" stroke="none"/>
+ <path d="M552 345L564 335V429L552 438Z" fill="#956e54" stroke-width="2"/>
+ <path d="M249 345Q399 322 552 345V438Q400 454 249 438Z" fill="#bc9972"/>
+ <path d="M249 345L264 335Q410 311 564 335L552 345Q399 322 249 345Z" fill="#dfbf94" stroke-width="2"/>
+ <path d="M249 345Q399 330 552 345V362Q399 375 249 362Z" fill="#dfbf94"/>
+ <path d="M253 363Q400 378 550 363V371Q400 385 253 371Z" fill="#365650" opacity=".13" stroke="none"/>
+ <path d="M541 368L551 366V436L541 437Z" fill="#365650" opacity=".12" stroke="none"/>
+ <path d="M275 340V441M521 340V441" stroke="#956e54" stroke-width="10"/>
+ <path d="M272 341V437M518 342V438" fill="none" stroke="#dfbf94" stroke-width="1.5"/>
+ <path d="M261 344Q401 325 545 343M260 429Q400 444 541 429M258 378V421M557 349V424" fill="none" stroke-width="1.5"/>
+ <path d="M259 348Q398 335 541 348M260 433Q400 447 541 433" fill="none" stroke="#fff9e9" stroke-width="1.2"/>
+ <path d="M249 367H263V380H249ZM539 367H552V380H539ZM249 422H263V439H249ZM539 422H552V439H539Z" fill="#9ebdc0" stroke-width="1.3"/>
+ <path d="M329 403Q394 394 459 403V421H329Z" fill="#956e54"/>
+ <path d="M337 408H451" fill="none" stroke="#e7bd78" stroke-width="2"/>
+ </g>`:` <g transform="translate(-35 0)"><!-- A broad curved writing desk or potting table anchors the tabletop props. -->
  <path d="M250 343Q393 331 546 341L553 357Q401 368 249 358Z" fill="#c5a07a"/>
  <path d="M275 362L262 449Q268 455 276 449L294 362M513 361L534 449Q540 454 546 447L530 360" fill="#956e54"/>
  <path d="M321 363Q392 359 466 363V398Q392 405 321 398Z" fill="#dfb78b"/>
  <g fill="none" stroke-width="1.4"><path d="M255 349Q399 339 545 348M329 369V393H458V368M288 375L276 436M526 374L539 438M335 348Q362 343 382 347M417 351Q452 345 485 348"/></g></g>
 `}
  <!-- Matching side bench, with the keepsake box tucked beneath it. -->
+ ${attic?'<g transform="translate(786 0) scale(.85 1) translate(-786 0)">':''}
  <path d="M568 337Q676 328 786 337V351Q675 360 568 351Z" fill="#bc9972"/>
  <path d="M586 354L580 447H591L603 354M757 354L774 447H785L774 353" fill="#956e54"/>
  <g fill="none" stroke-width="1.4"><path d="M578 343Q676 335 777 343M611 349q31 -7 59 -2M733 341l27 -1M588 363L584 434M772 367L780 435"/></g>
+ ${attic?'</g>':''}
  ${greenhouse?'<g fill="#84b49b"><path d="M603 312V263Q565 249 567 217Q597 219 603 253Q610 225 635 215Q648 243 603 278Z"/><path d="M763 312V276Q737 265 739 242Q763 244 763 276Q774 251 790 248Q794 276 763 291Z"/></g><path d="M580 310H624L618 335H587ZM747 312H783L778 335H752Z" fill="#df9b80"/><g fill="none" stroke-width="1.3"><path d="M576 228L600 254M630 228L605 263M747 250L761 274M783 259L766 282M588 317H617M754 319H777"/></g>':attic?'<g fill="none" stroke-width="1.2"><path d="M22 226L53 257M22 226V272M22 226L66 231M22 242Q38 242 44 247M22 257Q48 250 54 252M22 269Q57 263 63 261"/></g>':'<path d="M43 271H155V280H43Z" fill="#bc9972"/><path d="M59 280V289M142 280V288" fill="none" stroke-width="2"/>'}
  ${greenhouse?`<g stroke-width="2.5">
  <!-- A shelf of flowering plants stands in front of the glass. -->
@@ -155,6 +210,9 @@ export function extraRoom(s){
  <path d="M713 419Q737 409 761 419L755 446H719Z" fill="#df9b80"/>
  <path d="M718 422Q737 429 756 422M737 418V386" fill="none"/>
  <path d="M737 409Q713 401 716 385Q733 388 737 409M737 400Q741 380 760 383Q760 401 737 405" fill="#84b49b"/>
+ <g stroke="none" fill="#365650" opacity=".15"><path d="M419 241L426 241L421 259H415ZM500 237H508L503 258H497ZM616 314H622L617 332H611ZM776 316H781L776 332H771Z"/></g>
+ <g fill="none" stroke="#fff9e9" stroke-width="1.4" opacity=".65"><path d="M398 242L401 255M471 238L474 254M588 315L591 328M753 317L755 328"/></g>
+ <g fill="none" stroke="#365650" stroke-width="1.2" opacity=".45"><path d="M410 230L390 216M411 229L432 216M486 225L462 210M488 228L512 214M603 260L575 226M605 271L632 225M764 279L745 249M766 285L785 256M737 407L721 391M739 401L754 388"/></g>
  <!-- Pots and hand tools sit on the floor in front of the potting bench. -->
  <g transform="translate(231 507)">
   <path d="M0-23V-46M0-26Q-23-27-26-43Q-12-48 0-26ZM0-32Q10-51 25-45Q23-31 0-29Z" fill="#84b49b"/>
@@ -200,6 +258,9 @@ export function extraRoom(s){
   <path d="M-21-21H21L16 0H-16Z" fill="#c78b89"/>
   <path d="M-22-21H22" fill="none"/>
  </g>
+ <!-- Rims, curved pot faces and leaf veins stay attached to the permanent floor plants. -->
+ ${[[137,508,16,18],[231,507,21,24],[311,502,17,21],[398,509,22,23],[665,508,19,18],[730,500,21,21]].map(([x,y,w,h])=>`<g transform="translate(${x} ${y})"><ellipse cy="${-h+2}" rx="${w-3}" ry="1.6" fill="#365650" opacity=".14" stroke="none"/><path d="M${w-8} ${-h+5}L${w-11} -3" fill="none" stroke="#365650" opacity=".18" stroke-width="2.4"/><path d="M${-w+5} ${-h+5}L${-w+8} -5" fill="none" stroke="#fff9e9" opacity=".75" stroke-width="1.5"/></g>`).join('')}
+ <g fill="none" stroke="#365650" stroke-width="1" opacity=".5"><path d="M137 486L121 477M139 486L141 469M142 490L154 481M231 478L212 467M233 477L249 466M311 477L295 471M313 477L327 469M398 483L399 463M395 484L381 474M404 484L418 475M665 484L648 476M667 482L683 473M729 476L712 468M732 476L731 457M736 478L751 469"/></g>
  </g>`:''}
  ${extraKeys.map((key,i)=>i===6?'':`<g transform="translate(${layout[i][0]} ${layout[i][1]})">${greenhouse&&i===10?`<g transform="translate(0 29) scale(1.4) translate(0 -29)">${features[i]}${details[i]}</g>`:`${greenhouse&&i===9?`<g transform="scale(${gardenSeatScale})">${features[i]}</g>`:features[i]}${details[i]}`}</g>`).join('')}
  </g>${marks('<path d="M18 389h28M744 375h32M230 72l4 -2M239 79l3 1"/>')}</svg>`;

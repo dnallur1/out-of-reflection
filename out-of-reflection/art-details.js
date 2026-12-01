@@ -30,7 +30,7 @@ const kitchen=lines(`
 <!-- Sink rim and curved draining grooves. -->
 <path d="M598 301Q654 310 713 301M603 299Q655 304 706 299M721 290l25 0M721 285l25 0M722 280l24 0M680 266V291"/>
 <!-- Woven runner binding and fringe. -->
-<path d="M236 479Q401 450 563 479M243 489Q400 475 556 489M247 473v16M267 469v20M287 466v22M307 463v23M327 461v23M347 460v23M367 459v23M387 458v24M407 458v24M427 459v23M447 460v23M467 462v23M487 464v23M507 467v21M527 470v19M547 474v15" opacity=".55"/>
+<path d="M240 477H560M236 485H564M252 470l-8 22M274 470l-7 22M296 470l-5 22M318 470l-4 22M340 470l-3 22M362 470l-2 22M384 470v22M406 470v22M428 470l2 22M450 470l3 22M472 470l4 22M494 470l5 22M516 470l7 22M538 470l8 22" opacity=".55"/>
 `);
 const bedroom=lines(`
 <!-- Arched wardrobe moulding, side bevel and inset door panels. -->
@@ -49,20 +49,20 @@ const bedroom=lines(`
 <!-- Drapery stitching and timber sill, with light glancing off the panes. -->
 <path d="M582 51Q591 100 579 135M590 52Q602 102 586 135M738 51Q726 102 740 135M730 52Q716 103 732 135M577 154V189M743 154V189M583 189H737V199H583M613 55h95M615 59l20 -4M674 127l30 -7M681 133l23 -7"/>
 `);
-function shadows(scene){
-const shapes=scene==='kitchen'?'<ellipse cx="163" cy="448" rx="139" ry="11"/><ellipse cx="618" cy="448" rx="145" ry="11"/>':scene==='bedroom'?'<ellipse cx="401" cy="462" rx="184" ry="17"/><ellipse cx="131" cy="452" rx="104" ry="12"/><ellipse cx="669" cy="444" rx="77" ry="9"/>':'<ellipse cx="426" cy="405" rx="202" ry="17"/><ellipse cx="119" cy="405" rx="83" ry="10"/><ellipse cx="698" cy="445" rx="40" ry="7"/>';
+function shadows(scene,s){
+const shapes=scene==='kitchen'?'<ellipse cx="163" cy="448" rx="139" ry="11"/><ellipse cx="618" cy="448" rx="145" ry="11"/>':scene==='bedroom'?'<ellipse cx="401" cy="462" rx="184" ry="17"/><ellipse cx="131" cy="452" rx="104" ry="12"/><ellipse cx="669" cy="444" rx="77" ry="9"/>':'<ellipse cx="426" cy="405" rx="202" ry="17"/><ellipse cx="119" cy="405" rx="83" ry="10"/>'+(s.lamp?'<ellipse cx="698" cy="445" rx="40" ry="7" data-shadow-for="lamp"/>':'');
 return `<g fill="${ink}" opacity=".10" stroke="none">${shapes}</g>`;
 }
 export function polishRoom(svg,s){
 const scene=s.scene||'living';
 // Place contact shadows underneath the furniture, not over the target details.
 const anchor=scene==='living'?'<!-- Small wall marks':'<g stroke="#365650" stroke-width="4"';
-svg=svg.replace(anchor,shadows(scene)+anchor);
+svg=svg.replace(anchor,shadows(scene,s)+anchor);
 let detail=scene==='kitchen'?kitchen:scene==='bedroom'?bedroom:living;
 // Conditional details vanish with the puzzle objects they belong to.
 if(scene==='living'){
  if(s.lamp)detail+=lines('<path d="M677 185q20 -7 45 0M669 218q29 7 64 1M695 247v179"/>');
- if(s.plant)detail+=lines('<path d="M116 239l8 10M145 255l-12 16M101 272l13 8"/>');
+
  if(s.flower)detail+=lines('<path transform="translate(-25 0)" d="M412 314l4 1M422 305v5M429 315l-4 1"/>');
 }
 if(scene==='kitchen'){
