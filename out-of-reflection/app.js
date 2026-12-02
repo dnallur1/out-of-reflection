@@ -1,10 +1,10 @@
-import {clues} from './hints.mjs?v=seven-levels-1';
+import {clues} from './hints.mjs?v=pillow-pattern-20261202';
 import {initialState,reflected,select,remaining,TOTAL,stageIndex,stageProgress,STAGE_COUNTS,advance,WRONG_ALLOWANCE,retryRoom} from './game-state.mjs?v=late-difficulty-experiment-1';
-import {drawRoom,roomObjects} from './room.js?v=artwork-depth-20261201';
+import {drawRoom,roomObjects} from './room.js?v=car-design-20261202';
 const $=id=>document.getElementById(id);
 const localPreview=['127.0.0.1','localhost','[::1]'].includes(location.hostname);
 const reviewMode=localPreview&&new URLSearchParams(location.search).get('review')==='1';
-let state=initialState(),busy=false,soundOn=true,audio,feedbackTimer,completionTimer;
+let state=initialState(),busy=false,soundOn=true,audio,feedbackTimer,completionTimer,warningTimer;
 let completionPending=false;
 let reviewDifferences=true;
 let reviewMonochrome=new URLSearchParams(location.search).get('monochrome')==='1';
@@ -15,7 +15,7 @@ const openingBlur = [
  'min(1.75px, .3cqw)','min(2px, .35cqw)','min(2.5px, .43cqw)',
  'min(2.8px, .48cqw)'
 ];
-const timeLimits=[0,0,180,150,120,75,60];
+const timeLimits=[0,0,150,120,90,75,60];
 let timeLeft=0,timerLast=performance.now();
 function resetTimer(){timeLeft=timeLimits[state.stage];timerLast=performance.now();updateTimer();}
 function updateTimer(){const seconds=Math.max(0,Math.ceil(timeLeft));$('timer-metric').hidden=reviewMode||!timeLimits[state.stage];$('timer').textContent=`${Math.floor(seconds/60)}:${String(seconds%60).padStart(2,'0')}`;$('timer-metric').classList.toggle('is-low',seconds<=30);}
@@ -27,9 +27,9 @@ const phaseNames = ['Notice', 'Explore', 'Reconsider'];
 const stageCopy = [
  ['What belongs here?', 'Compare silhouettes. Look for shapes or objects that appear in only one view.'],
  ['Look at the outlines', 'Compare the shapes of familiar kitchen objects, from their outlines to their smallest parts.'],
- ['Check the alignment', 'Use nearby objects as landmarks to spot finer position changes. Your first countdown gives you three minutes.'],
- ['Look for what shifted', 'Compare where small details sit on larger objects. You have two and a half minutes.'],
- ['Judge the size', 'Judge scale using nearby edges. Finds resize details in the room itself. You have two minutes.'],
+ ['Check the alignment', 'Use nearby objects as landmarks to spot finer position changes. Your first countdown gives you two minutes and thirty seconds.'],
+ ['Look for what shifted', 'Compare where small details sit on larger objects. You have two minutes.'],
+ ['Judge the size', 'Judge scale using nearby edges. Finds resize details in the room itself. You have one minute and thirty seconds.'],
  ['Trust your proportions', 'Compare stitching, markings and small details in the hazier mirror. You have seventy-five seconds.'],
  ['One minute. Look closer.', 'Compare the markings, patterns and details of the garage objects. You have one minute.'],
 ];
@@ -61,6 +61,7 @@ function render(){
  item.classList.toggle('is-current',current);item.classList.toggle('is-done',index<stageIndex(state)||state.found===TOTAL);
  if(current)item.setAttribute('aria-current','step');else item.removeAttribute('aria-current');
  }
+ if($('playtest-level'))$('playtest-level').value=String(level);
  $('score').textContent=state.score;
  updateMistakeUI();
  const within=stageProgress(state),target=STAGE_COUNTS[level-1];
@@ -113,7 +114,7 @@ function updateMistakeUI(){
  $('retry-overlay').hidden=!state.failed;
  $('retry-copy').textContent='You used your two extra chances. Your completed rooms are safe.';
 }
-function clearWarning(){$('mistake-alert').hidden=true;$('mistake-alert').textContent='';}
+function clearWarning(){clearTimeout(warningTimer);$('mistake-alert').hidden=true;$('mistake-alert').textContent='';}
 // Count clicks on matching details and empty scene space, but never on the
 // interface, decorative feedback, or an already found (disabled) target.
 for(const view of ['room','mirror'])$(view).addEventListener('click',event=>{
@@ -131,7 +132,9 @@ function clickObject(key,view){
   state=result.state;busy=true;button?.classList.add('wrong');cue('wrong');updateMistakeUI();
   const left=Math.max(0,WRONG_ALLOWANCE-state.mistakes);
   const message=state.failed?'Too many guesses. Retry this room to continue.':left===0?'That is not a difference. No extra chances left—your next wrong click will require a retry.':'That is not a difference. 1 extra chance left. Take a closer look or ask for a hint.';
+  clearWarning();
   $('mistake-alert').textContent=message;$('mistake-alert').hidden=false;$('status').textContent=message;
+  warningTimer=setTimeout(()=>{clearWarning();if($('status').textContent===message)$('status').textContent=state.failed?'Retry this room to continue.':'Compare the room and reflection. You can select either view.';},3000);
   for(const target of document.querySelectorAll('.target'))target.disabled=true;
   $('hint').disabled=true;
   if(state.failed)$('retry-room').focus({preventScroll:true});
@@ -181,13 +184,20 @@ $('begin').addEventListener('click',()=>{
  $('game-title').focus();
 });
 function restart(){ $('outcome').hidden=true; $('outcome-rooms').replaceChildren(); clearTimeout(feedbackTimer);clearTimeout(completionTimer);completionPending=false;busy=false;state=initialState();resetTimer();clearWarning();showOpening(true);$('ending').hidden=true;$('final-note').hidden=true;$('status').textContent='Begin when you’re ready. The first rooms have no timer.';$('hint-text').textContent='Need a nudge? Ask for a short clue.';render();$('begin').focus();}
-$('retry-room').addEventListener('click',()=>{
- clearTimeout(feedbackTimer);busy=false;state=retryRoom(state);resetTimer();clearWarning();render();
+function restartCurrentLevel(){
+ clearTimeout(feedbackTimer);clearTimeout(completionTimer);
+ completionPending=false;busy=false;
+ state=retryRoom(state);resetTimer();clearWarning();
+ $('ending').hidden=true;$('final-note').hidden=true;
+ $('outcome').hidden=true;$('outcome-rooms').replaceChildren();
+ showOpening(false);render();
  $('hint-text').textContent='Need a nudge? Ask for a short clue.';
- $('status').textContent=`A fresh start in the ${roomNames[state.stage].toLowerCase()}. Two extra chances restored.`;
+ $('status').textContent=`Level ${state.stage+1} restarted. Your earlier levels are saved. Two extra chances restored.`;
  $('mirror').querySelector('button:not(:disabled)')?.focus({preventScroll:true});
-});
-$('restart').addEventListener('click',restart);$('replay').addEventListener('click',restart);
+}
+$('retry-room').addEventListener('click',restartCurrentLevel);
+$('restart').addEventListener('click',restartCurrentLevel);
+$('replay').addEventListener('click',restart);
 $('inspect').addEventListener('click',()=>{
  $('ending').hidden=true;
  $('game-page').hidden=true;
@@ -217,6 +227,13 @@ if(localPreview&&Number.isInteger(previewStage)&&previewStage>=1&&previewStage<=
   state=advance(state);
  }
  $('status').textContent=`Local test: ${roomNames[state.stage]}. Select a difference in either view.`;
+}
+// Manual playtest controls are available only on localhost with an explicit flag.
+if(localPreview&&!reviewMode&&new URLSearchParams(location.search).get('playtest')==='1'){
+ const nav=document.createElement('nav');nav.className='review-toolbar';nav.id='playtest-toolbar';nav.setAttribute('aria-label','Local playtest controls');
+ nav.innerHTML=`<div><strong>Local playtest</strong><p>Test the real timers, hints and clicks. Jumping starts a fresh test of that level.</p></div><div class="review-controls"><label for="playtest-level">Jump to level</label><select id="playtest-level">${roomNames.map((_,i)=>`<option value="${i+1}" ${i===state.stage?'selected':''}>Level ${i+1}</option>`).join('')}</select></div>`;
+ document.querySelector('.masthead').after(nav);
+ $('playtest-level').addEventListener('change',event=>{location.href=`?playtest=1&stage=${event.target.value}`;});
 }
 if(reviewMode){
  document.body.classList.add('visual-review');
@@ -252,7 +269,7 @@ function fitBoard(){
  }
  const viewportHeight=window.visualViewport?.height||window.innerHeight;
  const boardTop=board.getBoundingClientRect().top+window.scrollY;
- const statusReserve=Math.max(42,$('status').getBoundingClientRect().height+20);
+ const statusReserve=42;
  const headerHeight=document.querySelector('.scene-panel>h2').getBoundingClientRect().height+2;
  const minimumWidth=Math.min(area.clientWidth,480);
  const side=Math.floor(Math.min(area.clientWidth,Math.max(minimumWidth,(viewportHeight-boardTop-statusReserve-headerHeight)*(1600/520))));

@@ -1,5 +1,5 @@
 import {shadeRoom,lineArtDepth,castObjectShadows} from './room-depth.js?v=artwork-depth-20261201';
-import {finalRoom,finalRoomObjects} from './final-rooms.js?v=artwork-depth-20261201';
+import {finalRoom,finalRoomObjects} from './final-rooms.js?v=car-design-20261202';
 import {extraRoom,extraRoomObjects} from './extra-rooms.js?v=artwork-depth-20261201';
 import {polishRoom} from './art-details.js?v=artwork-depth-20261201';
 import {otherRoom,otherObjects} from './other-rooms.js?v=artwork-depth-20261201';
@@ -104,7 +104,7 @@ ${s.shelfBooks===4?'<rect x="736" y="17" width="17" height="30" rx="2" fill="#88
 <path d="M294 285Q325 266 350 275Q367 302 369 327Q343 343 310 338Q292 316 294 285Z" fill="#365650" stroke="none" opacity=".12"/>
 <path d="M291 278Q317 261 345 269Q360 289 366 321Q342 339 310 334Q292 309 291 278Z" fill="#eaa2ba" stroke-width="3.5"/>
 <path d="M310 334Q342 339 366 321L360 314Q340 329 313 327Z" fill="#a96280" stroke="none" opacity=".24"/>
-${s.cushion==='stitched'?'<path d="M313 294l10 12M323 292l-10 16M329 290l10 12M339 288l-10 16M345 287l9 11M354 285l-9 15" fill="none" stroke-width="2.5"/>':''}
+${s.cushion==='stitched'?'<g fill="#fff5df" stroke-width="1.8"><path d="M316 286l6 7-5 8-6-7ZM338 283l6 7-5 8-6-7ZM328 303l6 7-5 8-6-7ZM348 300l6 7-5 8-6-7Z"/></g>':''}
 <path d="M501 279Q533 267 559 289Q561 315 545 338Q515 341 489 325Q488 301 501 279Z" fill="#365650" stroke="none" opacity=".12"/>
 <path d="M500 273Q529 263 555 284Q558 309 543 333Q514 337 490 321Q487 295 500 273Z" fill="#ffe18b" stroke-width="3.5"/>
 <path d="M490 321Q514 337 543 333L541 326Q516 330 496 315Z" fill="#bc9972" stroke="none" opacity=".25"/>

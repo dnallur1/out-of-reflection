@@ -147,9 +147,10 @@ footer{border-top:1.5px dashed #d5cada;color:#8a7b94;font-size:8px;letter-spacin
  display:grid;
  grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);
  align-items:center;
- gap:clamp(28px,5vw,72px);
- width:min(100%,1100px);
- padding:clamp(24px,5vw,64px);
+ column-gap:clamp(28px,5vw,72px);
+ row-gap:32px;
+ width:min(100%,1180px);
+ padding:clamp(24px,4vw,54px);
  background:var(--paper);
  border:2px solid var(--ink);
  border-radius:26px;
@@ -161,16 +162,18 @@ footer{border-top:1.5px dashed #d5cada;color:#8a7b94;font-size:8px;letter-spacin
  line-height:1;
 }
 .splash h1 em {display:block;width:fit-content}
-.splash-tagline {margin:22px 0 10px;font-weight:700}
-.splash-description {max-width:34ch;margin:0;color:var(--muted)}
-.splash .primary {min-height:48px;padding-inline:20px;margin-top:24px}
+.splash-tagline {margin:24px 0 14px;font-weight:700;font-size:clamp(18px,1.7vw,23px);line-height:1.35;letter-spacing:-.5px}
+.splash-description {max-width:36ch;margin:0;color:var(--muted);font-size:15px;line-height:1.7}
+.splash .primary {min-height:54px;min-width:200px;padding-inline:24px;margin-top:24px;display:inline-flex;justify-content:space-between;gap:36px;align-items:center;font-size:16px;border-radius:16px}
 .splash-art {
  position:relative;
  isolation:isolate;
  overflow:hidden;
  width:100%;
  aspect-ratio:1.16;
- border-radius:20px;
+ border-radius:160px 160px 24px 24px;
+ border:2px solid var(--ink);
+ box-shadow:5px 6px 0 #d8cde4;
  background:
   radial-gradient(ellipse at 75% 36%,#59436d,transparent 64%),
   radial-gradient(ellipse at 16% 86%,#4a364d,transparent 56%),
@@ -191,7 +194,7 @@ footer{border-top:1.5px dashed #d5cada;color:#8a7b94;font-size:8px;letter-spacin
 .splash-mirror {
  position:absolute;
  z-index:1;
- inset:11% 16% 10% 38%;
+ inset:19% 13% 12% 39%;
  display:grid;
  padding:2.4%;
  background:#dec8ef;
@@ -228,7 +231,7 @@ footer{border-top:1.5px dashed #d5cada;color:#8a7b94;font-size:8px;letter-spacin
 .splash-sun {
  position:absolute;
  z-index:2;
- top:39%;
+ top:43%;
  left:13%;
  width:26%;
  aspect-ratio:1;
@@ -241,13 +244,35 @@ footer{border-top:1.5px dashed #d5cada;color:#8a7b94;font-size:8px;letter-spacin
 .splash-glint {top:24%;right:20%;font-size:clamp(18px,2.5vw,34px)}
 .splash-glint-small {top:72%;right:22%;font-size:clamp(13px,1.6vw,22px)}
 .splash-spark {top:24%;left:19%;font-size:clamp(23px,3vw,44px)}
+ .splash-eyebrow {display:flex;align-items:center;gap:9px;font-size:9px;font-weight:800;letter-spacing:1.7px;color:#6b577b;margin:0 0 28px}
+.splash-eyebrow span {font-size:20px;color:var(--ink)}
+.splash-input-note {font-size:11px;color:var(--muted);margin:13px 0 0}
+.splash-art-label {position:absolute;z-index:3;top:11%;left:19%;font-size:9px;line-height:1.6;letter-spacing:2px;color:#f3e6cd}
+.splash-art-note {position:absolute;bottom:6%;left:7%;z-index:3;background:#f8df91;color:#29263c;border:1.5px solid #29263c;padding:10px 13px;border-radius:5px;box-shadow:3px 3px 0 #171122;transform:rotate(-6deg);font-size:12px;font-weight:700}
+.splash-art-note span {margin-left:15px}
+.splash-journey {grid-column:1/-1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;border-top:2px dashed var(--line);padding-top:24px}
+.splash-journey>div {display:flex;gap:12px;align-items:flex-start}
+.splash-step {display:grid;place-items:center;flex-shrink:0;width:31px;height:31px;border:1.5px solid var(--ink);border-radius:50%;font-size:10px;font-weight:bold;background:var(--lilac)}
+.splash-journey>div:nth-child(2) .splash-step {background:var(--sun)}
+.splash-journey>div:nth-child(3) .splash-step {background:var(--mint)}
+.splash-journey p {margin:0;line-height:1.4}
+.splash-journey strong {font-size:13px;display:block;margin:0 0 3px}
+.splash-journey p>span {font-size:11px;color:var(--muted);display:block}
+.splash .primary:focus-visible {outline:3px solid #7859a8;outline-offset:6px}
 @keyframes splash-focus {
  0% {filter:blur(12px);opacity:.4;transform:translateX(-12%) rotate(-14deg)}
  100% {filter:blur(0);opacity:1;transform:rotate(-14deg)}
 }
 @media(max-width:760px) {
  .splash-card {grid-template-columns:minmax(0,1fr);max-width:500px}
- .splash-art {width:min(100%,360px);justify-self:center;aspect-ratio:1.5}
+ .splash-art {width:min(100%,360px);justify-self:center;aspect-ratio:1.3}
+ .splash-journey {gap:16px;grid-template-columns:1fr}
+ .splash-journey>div {align-items:center}
+ .splash-eyebrow {margin-bottom:20px}
+ .splash-tagline {margin-top:18px}
+ .splash-card {row-gap:26px}
+ .splash-art-label {font-size:8px}
+ .splash-art-note {font-size:10px;padding:7px 10px}
  .splash h1 {font-size:clamp(38px,10vw,56px)}
 }
 @media(prefers-reduced-motion:reduce) {
@@ -304,3 +329,6 @@ footer{border-top:1.5px dashed #d5cada;color:#8a7b94;font-size:8px;letter-spacin
 .board>.stage-complete{position:absolute;z-index:6;top:54px;left:50%;transform:translateX(-50%);width:calc(100% - 32px);max-width:680px;margin:0;box-shadow:0 6px 0 #708e7a,0 12px 28px #29263c35}
 .board>.stage-complete:not([hidden]){outline:3px solid #fff9e9;outline-offset:3px;box-shadow:0 6px 0 #708e7a,0 16px 40px #29263c66}
 @media(max-width:600px){.board>.stage-complete{top:52px;width:calc(100% - 24px);max-height:calc(100dvh - 32px);overflow:auto}}
+
+/* Feedback floats over the artwork without changing its fitted size. */
+.board>.mistake-alert{position:absolute;top:50px;left:12px;right:12px;z-index:4;width:auto;margin:0;box-shadow:0 4px 12px #29263c26;pointer-events:none}

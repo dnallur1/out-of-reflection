@@ -282,7 +282,7 @@ function garageVariant(index,art){
   '<path d="M-15 -15H15V20H-15Z" fill="#e7bd78" stroke="none"/><path d="M-14 -3H14M-14 9H14" stroke-width="5"/>',
   '<path d="M-51 -53H51V17H-51Z" fill="#c5d9d5"/><path d="M0 -53V17M-13 -32V-6M13 -32V-6" fill="none" stroke-width="4"/><path d="M-47 -49H-4M5 -49H46M-47 -49V12M5 -49V12" fill="none" stroke="#fff9e9" stroke-width="1.2"/><path d="M-48 14H48M48 -50V14" fill="none" stroke="#7fa6aa" stroke-width="2"/>',
   '<path d="M-22 -16H22V11H-22Z" fill="#e7bd78"/><circle r="6" fill="#fff9e9"/>',
-  '<path d="M-20 -45H-4V27H-20Z" fill="#fff9e9" stroke="none"/><path d="M26 -44H41V27H26Z" fill="#fff9e9" stroke="none"/>',
+  '<path d="M-32 9H-7L3 1H38L27 9H8L-2 17H-32Z" fill="#fff9e9" stroke="#365650" stroke-width="1.4"/><path d="M-29 23H34" fill="none" stroke="#365650" stroke-width="2.2"/>',
   '<path d="M-27 -21H27V28H-27Z" fill="#9b8bbc" stroke="none"/><circle cy="4" r="19" fill="#e7bd78"/><path d="M-10 4H10M0 -6V14" stroke-width="4"/>',
   '<path d="M-12 -30H12V-7H-12Z" fill="#88a3b5" stroke="none"/><path d="M-21 -14H21M-21 -3H21M-17 8H17" fill="none" stroke-width="5"/>',
   '<ellipse cy="-4" rx="27" ry="19" fill="#fff9e9" stroke-width="2.5"/><ellipse cy="-4" rx="14" ry="10" fill="#8b9290"/><ellipse cy="-4" rx="6" ry="4" fill="#9ebdc0" stroke-width="1.2"/>',

@@ -1,16 +1,19 @@
 <!doctype html>
 <html lang="en">
-<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#f6f1e7"><title>Out of Reflection — Play</title><link rel="stylesheet" href="style.css?v=mobile-completion-1"><link rel="stylesheet" href="playful.css?v=completion-focus-1"></head>
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#f6f1e7"><title>Out of Reflection — Play</title><link rel="stylesheet" href="style.css?v=mobile-completion-1"><link rel="stylesheet" href="playful.css?v=stable-board-20261202"></head>
 <body>
 <main id="splash" class="splash" aria-labelledby="splash-title">
   <div class="splash-card">
     <div class="splash-copy">
+      <p class="splash-eyebrow"><span aria-hidden="true">✦</span> A LITTLE GAME OF DOUBLE TAKES</p>
       <h1 id="splash-title">Out of <em>Reflection</em></h1>
-      <p class="splash-tagline">The clearer it becomes, the less you trust it.</p>
-      <p class="splash-description">Compare a room with its blurred reflection. Click a detail that doesn’t match and watch the mirror sharpen as the other differences shift.</p>
-      <button id="begin" class="primary" type="button">Start game <span aria-hidden="true">→</span></button>
+      <p class="splash-tagline">The clearer it becomes,<br>the less you trust it.</p>
+      <p class="splash-description">Compare a room with its blurred reflection. Find what doesn’t match. As the colour returns, the remaining differences shift. Look again.</p>
+      <button id="begin" class="primary" type="button">Start game <span aria-hidden="true">↗</span></button>
+      <p class="splash-input-note">Click, tap, or use your keyboard.</p>
     </div>
     <div class="splash-art" aria-hidden="true">
+      <span class="splash-art-label">A FAMILIAR PLACE.<br>AN UNFAMILIAR REFLECTION.</span>
       <div class="splash-sun"></div>
       <div class="splash-mirror">
         <div class="splash-glass">
@@ -20,6 +23,12 @@
         </div>
       </div>
       <span class="splash-spark">✧</span>
+      <span class="splash-art-note">Look a little closer <span>↗</span></span>
+    </div>
+    <div class="splash-journey" aria-label="How the game unfolds">
+      <div><span class="splash-step">01</span><p><strong>Compare</strong><span>A room. Its reflection.</span></p></div>
+      <div><span class="splash-step">02</span><p><strong>Discover</strong><span>Find a detail that feels wrong.</span></p></div>
+      <div><span class="splash-step">03</span><p><strong>Look again</strong><span>Nothing stays quite the same.</span></p></div>
     </div>
   </div>
 </main>
@@ -29,9 +38,9 @@
 <aside class="instructions" aria-label="Instructions and hints"><p class="eyebrow" id="stage-number">Level 1</p><h2 id="stage-title">Look, then look again.</h2><p id="stage-copy">Find large differences between the room and its reflection. You can select either view.</p><button id="hint" class="hint-button" disabled>A little hint <span aria-hidden="true">✦</span></button><p id="hint-text" class="hint-text" role="status" aria-live="polite">Need a nudge? Ask for a short clue.</p><button id="help-open" class="help-trigger" aria-haspopup="dialog" aria-controls="help-dialog">How to play</button><div id="final-note" hidden><h3>Your room remains.</h3><p>You can compare the final views or restart to play again.</p></div></aside>
 <section class="play-area" aria-label="Game">
 
-<div class="dashboard" aria-label="Game progress"><div class="metric"><span>Score</span><strong id="score">0</strong></div><div class="metric"><span>Stage</span><strong id="level">1 <small>/ 7</small></strong></div><div class="metric progress-metric"><span>Differences found</span><strong id="progress-label">0 / 3</strong><progress id="progress" max="3" value="0" aria-label="Differences found in this room"></progress><ol id="discovery-marks" class="discovery-marks" aria-label="Discoveries in this level"></ol></div><div class="mistake-meter" aria-label="Mistakes in this room"><span>Extra chances</span><strong id="chances">2 / 2</strong></div><div id="timer-metric" class="metric timer-metric" hidden><span>Time left</span><strong id="timer" role="timer" aria-label="Time remaining">3:00</strong></div><button id="restart" class="quiet">Restart ↺</button></div>
-<p id="mistake-alert" class="mistake-alert" role="alert" hidden></p>
+<div class="dashboard" aria-label="Game progress"><div class="metric"><span>Score</span><strong id="score">0</strong></div><div class="metric"><span>Stage</span><strong id="level">1 <small>/ 7</small></strong></div><div class="metric progress-metric"><span>Differences found</span><strong id="progress-label">0 / 3</strong><progress id="progress" max="3" value="0" aria-label="Differences found in this room"></progress><ol id="discovery-marks" class="discovery-marks" aria-label="Discoveries in this level"></ol></div><div class="mistake-meter" aria-label="Mistakes in this room"><span>Extra chances</span><strong id="chances">2 / 2</strong></div><div id="timer-metric" class="metric timer-metric" hidden><span>Time left</span><strong id="timer" role="timer" aria-label="Time remaining">2:30</strong></div><button id="restart" class="quiet" title="Restart this level; keep earlier levels complete">Restart level ↺</button></div>
 <div id="board" class="board" aria-label="Room and reflection comparison board">
+<p id="mistake-alert" class="mistake-alert" role="alert" hidden></p>
 <section id="stage-complete" class="stage-complete" aria-labelledby="complete-title" hidden><div><h2 id="complete-title"></h2><p id="complete-copy"></p></div><button id="continue" class="primary">Continue to next room →</button></section>
 <section class="scene-panel"><h2>The room · Level 1 <span>compare & select</span></h2><div class="scene" id="room"></div></section>
 <section class="scene-panel mirror-panel"><h2>The reflection <span id="mirror-prompt">Look closely</span></h2><div class="scene" id="mirror"></div></section>
@@ -49,5 +58,5 @@
  <div id="outcome-rooms" class="outcome-rooms"></div>
  <button id="outcome-replay" class="primary">Play again →</button>
 </main>
-<dialog id="help-dialog" class="help-modal" aria-labelledby="help-title"><p class="eyebrow">A LITTLE GUIDE TO DOUBLE TAKES</p><h2 id="help-title">How to play</h2><ol><li>Compare the two views. Mirror reversal is normal.</li><li>Select a mismatch in either view. The mirror shimmers as the scene changes. When you see “Compare again”, look across both views for the new differences.</li><li>Complete each room, then select Continue to enter the next. From Level 3, differences become finer and the countdown shortens each level, from three minutes to one minute in Level 7. If time runs out, retry that room. The clock pauses while this guide is open or the tab is hidden.</li></ol><div class="rule-note"><span>LOOK BEFORE YOU CLICK.</span><p>You can make two mistakes in each room. A third wrong selection means retrying that room. Completed rooms stay complete. Hints are free.</p></div><p class="keyboard-note">Keyboard: Tab to an object, Enter or Space to select it.</p><form method="dialog"><button class="primary" autofocus>Back to game →</button></form></dialog><script type="module" src="app.js?v=artwork-depth-20261201"></script>
+<dialog id="help-dialog" class="help-modal" aria-labelledby="help-title"><p class="eyebrow">A LITTLE GUIDE TO DOUBLE TAKES</p><h2 id="help-title">How to play</h2><ol><li>Compare the two views. Mirror reversal is normal.</li><li>Select a mismatch in either view. The mirror shimmers as the scene changes. When you see “Compare again”, look across both views for the new differences.</li><li>Complete each room, then select Continue to enter the next. From Level 3, differences become finer and each room has a countdown, with two minutes and thirty seconds in Level 3 and one minute in Level 7. If time runs out, retry that room. The clock pauses while this guide is open or the tab is hidden.</li></ol><div class="rule-note"><span>LOOK BEFORE YOU CLICK.</span><p>You can make two mistakes in each room. A third wrong selection means retrying that room. Completed rooms stay complete. Hints are free.</p></div><p class="keyboard-note">Keyboard: Tab to an object, Enter or Space to select it.</p><form method="dialog"><button class="primary" autofocus>Back to game →</button></form></dialog><script type="module" src="app.js?v=car-design-20261202"></script>
 </body></html>

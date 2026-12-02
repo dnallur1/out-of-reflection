@@ -1,6 +1,6 @@
 // Clues suggest where or how to look without naming the changed detail.
 export const clues={
- study_extraClock:'Look for the finer points on the compass rose.',
+ study_extraClock:'Compare the points inside the round symbol on the wall.',
  study_extraPicture:'Compare the marked destination on the wall map.',
  study_extraPlant:'Trace the land shapes on the globe.',
  study_extraCup:'Study the little label on the ink bottle.',
@@ -61,15 +61,15 @@ export const clues={
 
  clock:'Do both views agree on the time?',
  picture:'Look again at the picture above the sofa.',
- cushion:'Look at the stitching on the sofa cushions.',
+ cushion:'Compare the patterns on the sofa cushions.',
  flower:'Look closely at what sits on the coffee table.',
- lamp:'Compare the taller shapes beside the sofa.',
+ lamp:'Look beside the sofa. Is the same light there in both views?',
  plant:'Does the little green corner look equally lively in both views?',
  kettle:'Take another look along the countertop near the oven.',
  fruit:'Compare the shapes of the things gathered in the bowl.',
  towel:'Look for a small pattern change on something hanging down.',
- cabinet:'Can you see equally far into both cupboards?',
- shelfJar:'Slowly count the small shapes resting on the wall shelves.',
+ cabinet:'Compare the cupboard doors above the counter.',
+ shelfJar:'Look for something extra among the cups on the wall shelves.',
  pillow:'Compare the fabrics where you would rest your head.',
  blanket:'Let your eyes follow the patterns across the bed.',
  nightBook:'Check the height of the little stack beside the bed.',
